@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+<title id="title">v5 algorithm</title>
+<desc id="desc">Split K into slices and reduce partial sums in the last block</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#94a9ba"/></marker></defs>
+<rect width="900" height="260" rx="12" fill="#f1f5f8"/>
+<text x="170" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="600" fill="#17344f">K slices</text>
+<text x="435" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="600" fill="#17344f">Partial sums</text>
+<text x="715" y="40" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="600" fill="#17344f">Output tile</text>
+<rect x="105" y="70" width="34" height="85" rx="5" fill="#416da8"/>
+<rect x="360" y="65" width="145" height="26" rx="5" fill="#416da8"/>
+<path d="M260,78 L340,78" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M515,78 L645,112" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="147" y="70" width="34" height="85" rx="5" fill="#14877f"/>
+<rect x="360" y="100" width="145" height="26" rx="5" fill="#14877f"/>
+<path d="M260,113 L340,113" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M515,113 L645,112" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="189" y="70" width="34" height="85" rx="5" fill="#bf792c"/>
+<rect x="360" y="135" width="145" height="26" rx="5" fill="#bf792c"/>
+<path d="M260,148 L340,148" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M515,148 L645,112" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="660" y="75" width="110" height="80" rx="5" fill="#17344f"/>
+<text x="715.0" y="122.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="600" fill="white">Σ</text>
+<text x="450" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#17344f">Last arriving block reduces and writes</text>
+</svg>

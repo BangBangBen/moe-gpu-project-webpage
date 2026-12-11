@@ -7,6 +7,23 @@ post-routing GEMM and packed layout as [v0](../v0/design.md), including its
 versioned little-endian file contract. It uses one CUDA stream and one
 `cublasSgemm` call per active expert.
 
+## Algorithm diagram
+
+![v1 algorithm flow](algorithm.svg)
+
+## Pseudocode
+
+```text
+for each expert e:
+    start, end = offsets[e], offsets[e + 1]
+    if start < end:
+        submit cublasSgemm for Y[start:end] = X[start:end] × W[e]
+synchronize stream when results are needed
+```
+
+The row-major buffers are interpreted as column-major transposes, so the
+submitted operation computes `Y_eᵀ = W_eᵀ X_eᵀ` without a transpose copy.
+
 ## Interfaces and execution
 
 Build with CMake and run `build/moe_v1 INPUT.bin OUTPUT.bin`. The process
@@ -73,3 +90,10 @@ round with the CUDA profiler API. This baseline uses cuBLAS's internal
 GEMM scheduling. Run `python scripts/benchmark_v1.py --help` from the
 repository root for the matched V0/V1 benchmark commands. The local report
 and plot are stored in `docs_local/`.
+
+## Final benchmark
+
+On the RTX 2080, v1 takes 34.4 µs for 4 active experts and 411.9 µs for 64,
+compared with v0's 65.4 µs and 950.5 µs. See the
+[benchmark comparison](../versions.md#benchmark) for conditions and results
+across all versions.

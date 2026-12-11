@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+<title id="title">v4 algorithm</title>
+<desc id="desc">Persistent blocks claim tiles from a shared dynamic queue</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#94a9ba"/></marker></defs>
+<rect width="900" height="260" rx="12" fill="#f1f5f8"/>
+<text x="450" y="35" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="600" fill="#17344f">Shared tile queue</text>
+<rect x="240" y="53" width="58" height="30" rx="5" fill="#416da8"/>
+<rect x="310" y="53" width="58" height="30" rx="5" fill="#14877f"/>
+<rect x="380" y="53" width="58" height="30" rx="5" fill="#bf792c"/>
+<rect x="450" y="53" width="58" height="30" rx="5" fill="#14877f"/>
+<rect x="520" y="53" width="58" height="30" rx="5" fill="#416da8"/>
+<rect x="590" y="53" width="58" height="30" rx="5" fill="#bf792c"/>
+<path d="M270,92 L215,140" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M450,92 L450,140" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<path d="M620,92 L685,140" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="160" y="150" width="110" height="55" rx="5" fill="white" stroke="#9ab0c2" stroke-width="2"/>
+<rect x="168" y="158" width="42" height="39" rx="5" fill="#416da8"/>
+<rect x="219" y="158" width="42" height="39" rx="5" fill="#14877f"/>
+<rect x="395" y="150" width="110" height="55" rx="5" fill="white" stroke="#9ab0c2" stroke-width="2"/>
+<rect x="403" y="158" width="42" height="39" rx="5" fill="#14877f"/>
+<rect x="454" y="158" width="42" height="39" rx="5" fill="#bf792c"/>
+<rect x="630" y="150" width="110" height="55" rx="5" fill="white" stroke="#9ab0c2" stroke-width="2"/>
+<rect x="638" y="158" width="42" height="39" rx="5" fill="#bf792c"/>
+<rect x="689" y="158" width="42" height="39" rx="5" fill="#416da8"/>
+<text x="450" y="239" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#17344f">Blocks claim tiles · 16, 32, or 64 rows per tile</text>
+</svg>

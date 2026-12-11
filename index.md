@@ -4,37 +4,26 @@
 
 **Team:** Bruce Cheng and Ben Chai
 
-## Project Overview
+## Overview
 
-We investigate GPU work scheduling for the expert computation in
-Mixture-of-Experts inference. Starting from a per-expert baseline, we
-will progressively explore grouped execution and tile-based scheduling,
-and evaluate how workload imbalance affects performance.
+We optimize the post-routing expert matrix multiplies in Mixture-of-Experts
+inference. Starting with a PyTorch loop, we progressively reduce launch
+and scheduling overhead using batched cuBLAS, CUTLASS grouped GEMM, dynamic
+tile scheduling, and split-K.
 
-## Project Documents
+On an NVIDIA RTX 2080, the final version achieves **4.1–19.4× speedup over
+v0** on the shared workloads. For 256 tokens and 64 active experts, latency
+falls from 950.5 µs to 49.1 µs per round. These measurements use prepacked
+inputs and exclude per-routing metadata preparation.
 
-- [Project Proposal](./docs/project_proposal/moe_proposal.pdf)
-- [v0 Experiment Report](./docs/v0/report.md)
-- [Milestone Report](./docs/project_milestone.md)
-- Final Report — coming soon
-- Poster — coming soon
+## Project documents
 
-## Schedule and Progress
-
-Completed: environment and benchmark setup, V0 implementation and measurements, and V1 implementation. See the [milestone report](./docs/project_milestone.md) for details.
-
-- Nov. 23–25
-   - V1 benchmark and measurements; record the baseline results. (Ben)
-   - Move the benchmark to GHC machines and check reproducibility. (Bruce)
-- Nov. 26–29
-   - Implement and validate V2: grouped execution using C++ / cuBLAS. (Bruce)
-- Nov. 30–Dec. 2
-   - Benchmark and profile V2. (Bruce)
-   - Begin V3: tile-based scheduling using CUTLASS with a custom scheduler. (Ben)
-- Dec. 3–6
-   - Continue V3 implementation and correctness validation. (Ben)
-- Dec. 7–9
-   - Benchmark and profile V3. (Ben)
-   - Analyze and organize measurements; prepare the final report and poster. (Bruce)
-- Dec. 10–11
-   - Submit the final report by Dec. 10, 11:59pm; prepare for the Dec. 11 poster session. (together)
+- [Version and benchmark summary](./docs/versions.md)
+- Design documents: [v0](./docs/v0/design.md), [v1](./docs/v1/design.md),
+  [v2](./docs/v2/design.md), [v3](./docs/v3/design.md),
+  [v4](./docs/v4/design.md), [v5](./docs/v5/design.md)
+- [Final report](./docs/report.pdf)
+- [Poster](./docs/poster.pdf)
+- [Milestone report](./docs/project_milestone.md)
+- [Project proposal](./docs/project_proposal/moe_proposal.pdf)
+- [Earlier v0 experiment report](./docs/v0/report.md)

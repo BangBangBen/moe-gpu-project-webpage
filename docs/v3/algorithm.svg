@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="title desc">
+<title id="title">v3 algorithm</title>
+<desc id="desc">Schedule expert output tiles across persistent blocks</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#94a9ba"/></marker></defs>
+<rect width="900" height="260" rx="12" fill="#f1f5f8"/>
+<text x="215" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="600" fill="#17344f">Output tiles</text>
+<text x="650" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-size="23" font-weight="600" fill="#17344f">Persistent blocks</text>
+<rect x="105" y="58" width="50" height="32" rx="5" fill="#416da8"/>
+<rect x="165" y="58" width="50" height="32" rx="5" fill="#416da8"/>
+<rect x="225" y="58" width="50" height="32" rx="5" fill="#416da8"/>
+<rect x="105" y="98" width="50" height="32" rx="5" fill="#14877f"/>
+<rect x="165" y="98" width="50" height="32" rx="5" fill="#14877f"/>
+<rect x="225" y="98" width="50" height="32" rx="5" fill="#14877f"/>
+<rect x="105" y="138" width="50" height="32" rx="5" fill="#bf792c"/>
+<rect x="165" y="138" width="50" height="32" rx="5" fill="#dce6ee"/>
+<rect x="225" y="138" width="50" height="32" rx="5" fill="#dce6ee"/>
+<path d="M345,110 L460,110" stroke="#8da3b6" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+<rect x="505" y="80" width="80" height="62" rx="5" fill="white" stroke="#9ab0c2" stroke-width="2"/>
+<rect x="514" y="90" width="28" height="42" rx="5" fill="#416da8"/>
+<rect x="548" y="90" width="28" height="42" rx="5" fill="#dce6ee"/>
+<rect x="610" y="80" width="80" height="62" rx="5" fill="white" stroke="#9ab0c2" stroke-width="2"/>
+<rect x="619" y="90" width="28" height="42" rx="5" fill="#14877f"/>
+<rect x="653" y="90" width="28" height="42" rx="5" fill="#dce6ee"/>
+<rect x="715" y="80" width="80" height="62" rx="5" fill="white" stroke="#9ab0c2" stroke-width="2"/>
+<rect x="724" y="90" width="28" height="42" rx="5" fill="#bf792c"/>
+<rect x="758" y="90" width="28" height="42" rx="5" fill="#dce6ee"/>
+<text x="210" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#17344f">64 × 64 tiles</text>
+<text x="650" y="220" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="600" fill="#17344f">At most one block per SM</text>
+</svg>

@@ -13,6 +13,19 @@ Expert e owns rows `[offsets[e], offsets[e+1])`. Empty experts are skipped.
 T may be zero; E, K, and N must be positive. Dimensions fit signed 32-bit
 cuBLAS arguments; payload sizes are checked before allocation.
 
+## Algorithm diagram
+
+![v0 algorithm flow](algorithm.svg)
+
+## Pseudocode
+
+```text
+for each expert e:
+    start, end = offsets[e], offsets[e + 1]
+    if start < end:
+        Y[start:end] = torch.mm(X[start:end], W[e])
+```
+
 ## Input generation and execution
 
 `src/moe/workloads.py` generates deterministic NumPy inputs from a seed.
@@ -54,3 +67,10 @@ files. Non-finite outputs fail validation. The CUDA benchmark measures the
 expert loop with resident GPU buffers. The [v0 experiment report](report.md)
 includes the configuration and results. Full MLPs, top-k routing
 and unpermutation are deferred.
+
+## Final benchmark
+
+On the RTX 2080, the PyTorch loop takes 65.4 µs for 4 active experts and
+950.5 µs for 64 active experts. See the [benchmark comparison](../versions.md#benchmark)
+for conditions and results across all versions. The earlier
+[v0 report](report.md) uses an RTX 2080 SUPER.
