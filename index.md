@@ -6,15 +6,24 @@
 
 ## Overview
 
-We optimize the post-routing expert matrix multiplies in Mixture-of-Experts
-inference. Starting with a PyTorch loop, we progressively reduce launch
-and scheduling overhead using batched cuBLAS, CUTLASS grouped GEMM, dynamic
-tile scheduling, and split-K.
+Mixture-of-Experts inference routes tokens to independent expert matrices.
+When experts receive different numbers of tokens, the resulting matrix
+multiplies are small and uneven, making GPU scheduling challenging. We study
+the FP32 post-routing computation `Y_e = X_e W_e` with top-1 routing and
+inputs already packed by expert.
+
+Our six implementations progress from per-expert PyTorch and cuBLAS loops to
+batched cuBLAS and a single CUTLASS grouped kernel. We then improve occupancy
+with smaller tiles and a dynamic work queue, and use split-K to expose more
+parallelism when only a few experts are active.
 
 On an NVIDIA RTX 2080, the final version achieves **4.1–19.4× speedup over
 v0** on the shared workloads. For 256 tokens and 64 active experts, latency
 falls from 950.5 µs to 49.1 µs per round. These measurements use prepacked
-inputs and exclude per-routing metadata preparation.
+inputs and exclude per-routing metadata preparation. On a workload with eight
+distinct expert sizes, latency falls from 89.0 µs with batched cuBLAS to
+18.8 µs in the final version. Routing and restoring the original token order
+are outside the measured computation.
 
 ## Project documents
 
